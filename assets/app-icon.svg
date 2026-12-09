@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b6cf5" />
+      <stop offset="100%" stop-color="#254ed8" />
+    </linearGradient>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded Royal-Blue Tile -->
+  <rect x="12" y="12" width="232" height="232" rx="52" ry="52" fill="url(#bgGrad)" />
+  <rect x="16" y="16" width="224" height="224" rx="48" ry="48" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="3" />
+
+  <!-- Secondary Contact Silhouette (Right/Back) -->
+  <circle cx="158" cy="92" r="22" fill="#dbeafe" fill-opacity="0.88" />
+  <path d="M126 156c0-18 14-31 33-31s33 13 33 31v10h-66v-10z" fill="#dbeafe" fill-opacity="0.88" />
+
+  <!-- Primary Customer Silhouette (Center-Left/Front) -->
+  <circle cx="102" cy="84" r="28" fill="#ffffff" />
+  <path d="M52 168c0-25 22-44 50-44s50 19 50 44v12H52v-12z" fill="#ffffff" />
+
+  <!-- Emerald Security Shield Badge (Bottom-Right) -->
+  <path d="M188 134l40 16v34c0 27-17 48-40 56-23-8-40-29-40-56v-34l40-16z" fill="#ffffff" />
+  <path d="M188 140l34 14v30c0 23-14 41-34 48-20-7-34-25-34-48v-30l34-14z" fill="url(#shieldGrad)" />
+  <path d="M172 186l11 11 22-23" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

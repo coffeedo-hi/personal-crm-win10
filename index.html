@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="app-token" content="" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';" />
+  <title>個人客戶人資管理系統</title>
+  <link rel="icon" type="image/svg+xml" href="assets/app-icon.svg" />
+  <link rel="icon" type="image/x-icon" href="assets/app-icon.ico" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header Bar -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </span>
+          <div class="brand-text">
+            <h1 class="app-title">個人客戶人資管理系統</h1>
+          </div>
+        </div>
+        <span class="safety-pill" title="所有修改、刪除或跨資料變動都必須經由您明確允許才會執行">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+          變更需經允許
+        </span>
+      </div>
+
+      <div class="header-center">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            type="search"
+            id="globalSearch"
+            class="search-input"
+            placeholder="搜尋客戶姓名、電話、公司、標籤或備註..."
+            autocomplete="off"
+          />
+          <button type="button" id="btnClearSearch" class="search-clear hidden" title="清除搜尋" aria-label="清除搜尋">&times;</button>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <button type="button" id="btnAddCustomer" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14"></path>
+            <path d="M5 12h14"></path>
+          </svg>
+          <span>新增客戶</span>
+        </button>
+
+        <button type="button" id="btnOpenSettings" class="btn-settings" title="開啟設定與功能擴充" aria-label="設定">
+          <svg class="gear-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>設定</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Two-Column Workspace -->
+    <div class="app-body">
+      <!-- Left Sidebar -->
+      <aside class="sidebar" aria-label="功能導覽">
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">核心資料</div>
+          <nav class="sidebar-nav">
+            <button type="button" class="nav-item active" data-view="customers" id="navCustomers">
+              <span class="nav-label">👥 全部客戶</span>
+              <span class="nav-badge" id="navCustomerCount">0</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar-section sidebar-extension-section">
+          <div class="sidebar-section-header">
+            <span class="sidebar-section-title">擴充功能區</span>
+            <button type="button" class="sidebar-mini-link" id="btnManageExtensions">管理</button>
+          </div>
+          <nav class="sidebar-nav" id="extensionNavList"></nav>
+
+          <!-- Reserved Space Card -->
+          <button type="button" id="btnSidebarAddFeature" class="reserved-space-card">
+            <span class="reserved-plus">+</span>
+            <span class="reserved-text">
+              <strong>預留功能空間</strong>
+              <small>點此開啟設定新增您需要的功能</small>
+            </span>
+          </button>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="storage-note">
+            <span class="storage-dot" aria-hidden="true"></span>
+            <span id="storageModeText">資料儲存於本機瀏覽器（網頁模式）</span>
+          </div>
+          <button type="button" id="btnQuickBackup" class="btn btn-secondary btn-sm btn-full">
+            💾 快速匯出備份
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <main class="main-content">
+        <!-- View 1: Customers -->
+        <section id="viewCustomers" class="content-view active">
+          <!-- Optional Compact Summary Bar (shown when stats module enabled) -->
+          <div id="customerSummaryBar" class="summary-bar"></div>
+
+          <!-- Filter & Sort Toolbar -->
+          <div class="toolbar">
+            <div class="tag-filter-bar" id="tagFilterBar" role="group" aria-label="標籤篩選"></div>
+            <div class="sort-wrap">
+              <label for="sortSelect" class="sort-label">排序：</label>
+              <select id="sortSelect" class="select-input">
+                <option value="updatedDesc">最近更新</option>
+                <option value="createdDesc">最新建立</option>
+                <option value="nameAsc">姓名 A - Z</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="list-status-line" id="listStatusLine"></div>
+
+          <!-- Customer Cards List -->
+          <div id="customerList" class="customer-grid"></div>
+
+          <!-- Empty State -->
+          <div id="customerEmptyState" class="empty-state hidden">
+            <div class="empty-illustration" aria-hidden="true">📋</div>
+            <h2 id="emptyStateTitle">尚未建立任何客戶資料</h2>
+            <p id="emptyStateDesc">您可以立即新增第一位客戶，或先載入範例資料來體驗各項功能與安全確認機制。</p>
+            <div class="empty-actions">
+              <button type="button" id="btnEmptyAddCustomer" class="btn btn-primary">+ 新增第一位客戶</button>
+              <button type="button" id="btnLoadSampleData" class="btn btn-secondary">載入範例資料（方便體驗）</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- View 2: Reminders -->
+        <section id="viewReminders" class="content-view hidden"></section>
+
+        <!-- View 3: Transactions -->
+        <section id="viewTransactions" class="content-view hidden"></section>
+
+        <!-- View 4: Stats -->
+        <section id="viewStats" class="content-view hidden"></section>
+
+        <!-- View 5: User-Created Custom Module -->
+        <section id="viewCustomModule" class="content-view hidden"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Slide-Over Customer Detail Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside id="customerDetailDrawer" class="detail-drawer hidden" aria-label="客戶詳細資料">
+    <div class="drawer-header">
+      <div class="drawer-title-group">
+        <div class="drawer-avatar" id="drawerAvatar">客</div>
+        <div>
+          <h2 id="drawerCustomerName" class="drawer-name">客戶姓名</h2>
+          <p id="drawerCustomerSubtitle" class="drawer-subtitle"></p>
+        </div>
+      </div>
+      <div class="drawer-header-actions">
+        <button type="button" id="btnDrawerEdit" class="btn btn-secondary btn-sm">✏️ 編輯資料</button>
+        <button type="button" id="btnDrawerDelete" class="btn btn-danger-outline btn-sm">🗑️ 刪除客戶</button>
+        <button type="button" id="btnDrawerClose" class="icon-close-btn" aria-label="關閉詳細資料">&times;</button>
+      </div>
+    </div>
+    <div id="drawerBody" class="drawer-body"></div>
+  </aside>
+
+  <!-- Add / Edit Customer Modal -->
+  <div id="customerModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="customerModalTitle">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h2 id="customerModalTitle" class="modal-title">新增客戶資料</h2>
+        <button type="button" class="icon-close-btn" data-close-modal="customerModal" aria-label="關閉">&times;</button>
+      </div>
+      <form id="customerForm" class="modal-body" novalidate>
+        <input type="hidden" id="customerIdInput" value="" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="custName" class="form-label">姓名 <span class="required">*</span></label>
+            <input type="text" id="custName" class="text-input" placeholder="例如：陳怡君" required />
+          </div>
+          <div class="form-group">
+            <label for="custPhone" class="form-label">聯絡電話</label>
+            <input type="text" id="custPhone" class="text-input" placeholder="例如：0912-345-678" />
+          </div>
+          <div class="form-group">
+            <label for="custEmail" class="form-label">電子信箱</label>
+            <input type="email" id="custEmail" class="text-input" placeholder="例如：name@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="custLine" class="form-label">LINE / 通訊帳號</label>
+            <input type="text" id="custLine" class="text-input" placeholder="例如：@chen_design" />
+          </div>
+          <div class="form-group">
+            <label for="custCompany" class="form-label">公司 / 職稱</label>
+            <input type="text" id="custCompany" class="text-input" placeholder="例如：晨光設計工作室 總監" />
+          </div>
+          <div class="form-group">
+            <label for="custBirthday" class="form-label">生日</label>
+            <input type="date" id="custBirthday" class="text-input" />
+          </div>
+          <div class="form-group form-group-full">
+            <label for="custAddress" class="form-label">聯絡地址</label>
+            <input type="text" id="custAddress" class="text-input" placeholder="例如：台北市信義區松仁路 100 號" />
+          </div>
+          <div class="form-group form-group-full">
+            <span class="form-label">客戶標籤</span>
+            <div id="custTagsSelector" class="tag-checkbox-grid"></div>
+          </div>
+          <div class="form-group form-group-full">
+            <label for="custNotes" class="form-label">備註</label>
+            <textarea id="custNotes" class="textarea-input" rows="3" placeholder="記錄客戶偏好、需求重點或注意事項..."></textarea>
+          </div>
+        </div>
+
+        <!-- Dynamic Custom Fields Section -->
+        <div class="custom-fields-section">
+          <div class="custom-fields-header">
+            <h3>自訂欄位</h3>
+            <button type="button" id="btnJumpToCustomFields" class="link-btn">+ 到設定新增更多欄位</button>
+          </div>
+          <div id="customFieldsContainer" class="form-grid"></div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="customerModal">取消</button>
+          <button type="submit" id="btnSaveCustomer" class="btn btn-primary">儲存客戶資料</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings Modal (Gear Button) -->
+  <div id="settingsModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-card modal-xl">
+      <div class="modal-header">
+        <div class="modal-title-with-icon">
+          <span aria-hidden="true">⚙️</span>
+          <div>
+            <h2 id="settingsModalTitle" class="modal-title">系統設定與功能擴充中心</h2>
+            <p class="modal-subtitle">在這裡自由開關內建功能、建立專屬擴充頁面、自訂客戶欄位與管理備份</p>
+          </div>
+        </div>
+        <button type="button" class="icon-close-btn" data-close-modal="settingsModal" aria-label="關閉設定">&times;</button>
+      </div>
+
+      <div class="settings-tabs" role="tablist">
+        <button type="button" class="settings-tab active" data-tab="tab-modules" role="tab">🧩 功能擴充</button>
+        <button type="button" class="settings-tab" data-tab="tab-fields" role="tab">📝 自訂客戶欄位</button>
+        <button type="button" class="settings-tab" data-tab="tab-tags" role="tab">🏷️ 標籤與分類</button>
+        <button type="button" class="settings-tab" data-tab="tab-security" role="tab">🛡️ 安全確認與備份</button>
+      </div>
+
+      <div class="modal-body settings-body">
+        <!-- Tab 1: Modules & Custom Feature Builder -->
+        <div id="tab-modules" class="settings-panel active">
+          <div class="settings-section">
+            <h3 class="section-heading">內建擴充功能模組</h3>
+            <p class="section-desc">開啟後會自動出現在左側「擴充功能區」與客戶詳細資料中；停用模組不會刪除您已記錄的資料。</p>
+            <div id="builtinModulesList" class="module-toggle-list"></div>
+          </div>
+
+          <div class="settings-section">
+            <h3 class="section-heading">新增自訂功能區塊（預留擴充空間）</h3>
+            <p class="section-desc">不需要寫程式，就能在左側「擴充功能區」建立您自己的工作清單或筆記板。</p>
+            <form id="customModuleForm" class="inline-builder-card">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="newModuleName" class="form-label">功能名稱 <span class="required">*</span></label>
+                  <input type="text" id="newModuleName" class="text-input" placeholder="例如：常用話術、待辦事項、售後清單" required />
+                </div>
+                <div class="form-group">
+                  <label for="newModuleType" class="form-label">功能類型</label>
+                  <select id="newModuleType" class="select-input">
+                    <option value="checklist">自訂清單 / 追蹤項目（可勾選完成）</option>
+                    <option value="notes">自由筆記板（卡片式記錄）</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <span class="form-label">選擇圖示</span>
+                  <div id="moduleIconPicker" class="icon-picker"></div>
+                  <input type="hidden" id="newModuleIcon" value="📌" />
+                </div>
+                <div class="form-group">
+                  <label for="newModuleDesc" class="form-label">說明（選填）</label>
+                  <input type="text" id="newModuleDesc" class="text-input" placeholder="簡短說明這個功能的用途" />
+                </div>
+              </div>
+              <div class="builder-actions">
+                <button type="submit" class="btn btn-primary btn-sm">+ 新增到左側功能區</button>
+              </div>
+            </form>
+
+            <div class="subsection-title">已建立的自訂功能</div>
+            <div id="customModulesManageList" class="manage-list"></div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Custom Fields -->
+        <div id="tab-fields" class="settings-panel hidden">
+          <div class="settings-section">
+            <h3 class="section-heading">新增客戶自訂欄位</h3>
+            <p class="section-desc">為每位客戶增加專屬記錄欄位（例如：偏好項目、介紹人、會員等級、合約到期日）。</p>
+            <form id="customFieldForm" class="inline-builder-card">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="newFieldName" class="form-label">欄位名稱 <span class="required">*</span></label>
+                  <input type="text" id="newFieldName" class="text-input" placeholder="例如：客戶偏好、介紹人、合約到期日" required />
+                </div>
+                <div class="form-group">
+                  <label for="newFieldType" class="form-label">欄位類型</label>
+                  <select id="newFieldType" class="select-input">
+                    <option value="text">單行文字</option>
+                    <option value="textarea">多行備註</option>
+                    <option value="number">數字</option>
+                    <option value="date">日期</option>
+                    <option value="select">下拉選單</option>
+                  </select>
+                </div>
+                <div class="form-group form-group-full hidden" id="newFieldOptionsGroup">
+                  <label for="newFieldOptions" class="form-label">下拉選單選項（請用逗號分隔）</label>
+                  <input type="text" id="newFieldOptions" class="text-input" placeholder="例如：金卡, 銀卡, 一般會員" />
+                </div>
+              </div>
+              <div class="builder-actions">
+                <button type="submit" class="btn btn-primary btn-sm">+ 新增自訂欄位</button>
+              </div>
+            </form>
+
+            <div class="subsection-title">現有自訂欄位</div>
+            <div id="customFieldsManageList" class="manage-list"></div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Tags -->
+        <div id="tab-tags" class="settings-panel hidden">
+          <div class="settings-section">
+            <h3 class="section-heading">新增客戶標籤</h3>
+            <p class="section-desc">用顏色標籤快速分類客戶（例如：VIP、急件、老客戶、待追蹤）。</p>
+            <form id="tagForm" class="inline-builder-card">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="newTagName" class="form-label">標籤名稱 <span class="required">*</span></label>
+                  <input type="text" id="newTagName" class="text-input" placeholder="例如：高潛力、續約中" required />
+                </div>
+                <div class="form-group">
+                  <span class="form-label">標籤顏色</span>
+                  <div id="tagColorPicker" class="color-picker"></div>
+                  <input type="hidden" id="newTagColor" value="#3b6cf5" />
+                </div>
+              </div>
+              <div class="builder-actions">
+                <button type="submit" class="btn btn-primary btn-sm">+ 新增標籤</button>
+              </div>
+            </form>
+
+            <div class="subsection-title">現有標籤列表</div>
+            <div id="tagsManageList" class="manage-list"></div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Security & Backup -->
+        <div id="tab-security" class="settings-panel hidden">
+          <div class="settings-section">
+            <div class="security-banner">
+              <div class="security-banner-icon" aria-hidden="true">🛡️</div>
+              <div>
+                <h3>資料修改與刪除保護機制（強制啟用中）</h3>
+                <p>系統規範：只要涉及<strong>修改現有資料、刪除紀錄、變動設定或影響其他客戶資料</strong>，都必須先跳出確認視窗並取得您的明確允許，才可以繼續下一步。純新增資料則可直接建立。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h3 class="section-heading">資料備份與匯出 / 還原</h3>
+            <p class="section-desc">建議定期匯出備份檔保存於電腦或雲端硬碟，避免瀏覽器清除資料導致遺失。</p>
+            <div class="backup-actions-grid">
+              <button type="button" id="btnExportJson" class="btn btn-primary">
+                💾 匯出完整備份 (JSON)
+              </button>
+              <button type="button" id="btnExportCsv" class="btn btn-secondary">
+                📊 匯出客戶名單 (Excel CSV)
+              </button>
+              <label class="btn btn-secondary file-upload-btn" for="importJsonInput">
+                📥 匯入還原備份 (JSON)
+                <input type="file" id="importJsonInput" accept=".json,application/json" hidden />
+              </label>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <div class="subsection-header">
+              <h3 class="section-heading">操作授權紀錄（最近 100 筆）</h3>
+              <button type="button" id="btnClearAuditLog" class="btn btn-secondary btn-sm">清空紀錄</button>
+            </div>
+            <div id="auditLogList" class="audit-log-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mandatory Approval Guard Modal (Highest Z-Index) -->
+  <div id="approvalModal" class="modal-overlay approval-overlay hidden" role="alertdialog" aria-modal="true" aria-labelledby="approvalTitle">
+    <div class="modal-card approval-card" id="approvalCard">
+      <div class="approval-accent-bar" id="approvalAccentBar"></div>
+      <div class="approval-header">
+        <div class="approval-title-row">
+          <span class="approval-shield" aria-hidden="true">🛡️</span>
+          <div>
+            <span id="approvalRiskBadge" class="risk-badge risk-modify">修改確認</span>
+            <h2 id="approvalTitle" class="approval-title">需要您的允許才能繼續</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="approval-body">
+        <p id="approvalDescription" class="approval-description"></p>
+        <div id="approvalDetails" class="approval-details"></div>
+
+        <label id="approvalHighRiskBox" class="high-risk-checkbox hidden">
+          <input type="checkbox" id="approvalHighRiskCheck" />
+          <span>我已確認上述變更與影響範圍，允許繼續下一步</span>
+        </label>
+      </div>
+
+      <div class="approval-footer">
+        <button type="button" id="btnApprovalCancel" class="btn btn-secondary">取消（不執行）</button>
+        <button type="button" id="btnApprovalConfirm" class="btn btn-primary">我允許，繼續下一步</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

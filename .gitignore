@@ -1,0 +1,16 @@
+# 本機客戶資料與隱私檔案（嚴禁上傳至 GitHub）
+data/
+*.tmp
+*.bak
+*.log
+客戶資料備份_*.json
+客戶名單_*.csv
+*.csv
+
+# 非本專案產出之舊執行檔
+CustomerManager.exe
+
+# 作業系統暫存檔
+.DS_Store
+Thumbs.db
+desktop.ini
